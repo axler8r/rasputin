@@ -124,7 +124,23 @@ The root `Cargo.toml` is a virtual workspace: it has no package of its own.
 ## CI
 
 GitHub Actions installs Nix and runs `nix develop --command make verify` on
-every pull request: the same command and the same tools as on your machine.
+every pull request to `stable` and every push to `stable`: the same command
+and the same tools as on your machine. The workflow is
+`.github/workflows/ci.yml`. Its one job, `verify`, is the check the
+`protect-stable` ruleset requires.
+
+- **Nix comes from `cachix/install-nix-action`:** upstream Nix, like the NixOS
+  host.
+- **The Nix store isn't cached yet.** Each run starts empty and downloads the
+  dev shell. Measure first, then add a cache in its own commit if runs are
+  slow.
+- **Actions are pinned to commit SHAs**, with the version in a comment: a tag
+  can be moved, a commit can't. Update them deliberately.
+- **The runner image is pinned** (`ubuntu-26.04`), so its `/etc` can't change
+  without a commit. This matters because Zsh reads `/etc/zshenv` even with
+  `-f`, and the recipes' `-u` applies to it.
+- **The workflow can only read the repository**
+  (`permissions: contents: read`), and the checkout doesn't keep the token.
 
 ## Branches
 

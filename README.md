@@ -22,9 +22,9 @@ template once they have proved themselves.
 ## Status
 
 The skeleton is in place: the flake, a Cargo workspace with an empty
-`rpn_stack` crate, and a `Makefile` with the first targets. There is no
-calculator code yet; the floor targets come next. See
-[docs/roadmap.md](docs/roadmap.md).
+`rpn_stack` crate, a `Makefile` with the first targets, and CI that runs
+`make verify` on every pull request. There is no calculator code yet; the
+floor targets come next. See [docs/roadmap.md](docs/roadmap.md).
 
 ## Getting started
 

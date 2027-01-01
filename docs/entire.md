@@ -12,14 +12,14 @@ you can find the prompts and the session behind it.
 | Agent       | OpenCode, through `.opencode/plugin/entire.ts`                                                          |
 | Storage     | `git-refs`: one Git ref per checkpoint                                                                  |
 | Code        | <https://github.com/axler8r/rasputin> (public)                                                          |
-| Checkpoints | <https://github.com/axler8r/rasputin-checkpoints> (**private**), set by `checkpoint_remote` in `.entire/settings.json` |
+| Checkpoints | <https://github.com/axler8r/rasputin-context> (**private**), set by `checkpoint_remote` in `.entire/settings.json` |
 | Uploads     | Automatic on `git push`, to the private repository only                                                 |
 | Telemetry   | Off                                                                                                     |
 
 `entire status` should report:
 
 ```text
-Checkpoints sync to: dedicated checkpoint remote (axler8r/rasputin-checkpoints)
+Checkpoints sync to: dedicated checkpoint remote (axler8r/rasputin-context)
 ```
 
 If it ever names `origin` instead, stop and fix it before pushing: that would

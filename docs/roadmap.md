@@ -6,7 +6,8 @@ same loop, from issue to pull request, and ends with a clear "done when".
 ## Stage 0: bootstrap (done)
 
 - Public repository `axler8r/rasputin` and private repository
-  `axler8r/rasputin-checkpoints` created on GitHub.
+  `axler8r/rasputin-context` (first named `rasputin-checkpoints`) created on
+  GitHub.
 - Local repository at `~/Projects/AxlER8R/rasputin`, default branch `stable`.
 - Entire enabled for OpenCode, with checkpoints going to the private
   repository.
@@ -48,7 +49,7 @@ merged using only `make` targets.
 
 - `setup`, `sessions`, `checkpoints`, `explain`, `resume`,
   `checkpoints-push` and `entire-doctor`.
-- Confirm that checkpoints reach `rasputin-checkpoints` and nothing reaches the
+- Confirm that checkpoints reach `rasputin-context` and nothing reaches the
   public repository.
 
 **Done when** `make explain` shows the session behind any merged pull request.

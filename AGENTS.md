@@ -30,8 +30,11 @@ yourself.
 - Don't change `flake.nix` or `flake.lock` unless the issue is about them.
 - Use a `make` target when one exists; `make help` lists them. Targets marked
   **bods** in [docs/makefile.md](docs/makefile.md) are for people only.
-- Until the Makefile exists, use the commands documented in
-  [docs/makefile.md](docs/makefile.md).
+- If your commands don't run in this worktree's dev shell (OpenCode may run
+  them in a background service that doesn't inherit it), run targets as
+  `direnv exec . make <target>` and other project tools as
+  `direnv exec . <command>`. The Cargo targets stop with this advice when the
+  toolchain on `PATH` isn't the pinned one.
 
 ## Boundaries
 

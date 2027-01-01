@@ -28,16 +28,21 @@ calculator code yet; the floor targets come next. See
 
 ## Getting started
 
-You need Nix with flakes and direnv. NixOS is the reference platform.
-Everything the repository needs comes from `flake.nix`.
+You need Nix with flakes, direnv and [Entire](docs/entire.md) on the host.
+NixOS is the reference platform. Everything else comes from `flake.nix`.
 
 ```zsh
 git clone https://github.com/axler8r/rasputin.git
 cd rasputin
-direnv allow     # once flake.nix and .envrc exist
-make setup       # once the Makefile exists: hooks for Entire, first checks
-make help        # lists every target and who may run it
+direnv allow                    # loads the dev shell; the first time takes a while
+entire enable --agent opencode  # installs Entire's Git hooks, once per clone
+make doctor                     # checks tools, gh and Entire
+make verify                     # lint, test and build, as CI does
+make help                       # lists every target and who may run it
 ```
+
+`make doctor` also needs `gh` logged in to GitHub (`gh auth login`). In
+issue 3, `make setup` replaces `direnv allow` and `entire enable`.
 
 ## Documentation
 

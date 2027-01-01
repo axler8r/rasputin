@@ -7,7 +7,7 @@ someone watching every step, and dim them as the factory earns trust.
 
 ## The loop
 
-| Step            | What happens                                                    | Tools                                          | Target (planned)   |
+| Step            | What happens                                                    | Tools                                          | Target             |
 | --------------- | --------------------------------------------------------------- | ---------------------------------------------- | ------------------ |
 | 1. Issue        | Write the spec or task, with acceptance criteria                | GitHub, `gh`, Helix, an agent helping draft    | `make spec`        |
 | 2. Start        | Create the issue's branch and worktree; open a tmux window there | `gh issue develop`, Git worktrees, tmux, direnv | `make start N=42`  |
@@ -18,6 +18,9 @@ someone watching every step, and dim them as the factory earns trust.
 | 7. Review       | Read the diff, the checks and, when needed, the session behind it | GitHub, Zed, Entire                          | `make review`      |
 | 8. Merge        | Merge with a merge commit                                       | `gh`                                           | `make merge`       |
 | 9. Done         | Remove the worktree and the tmux window                         | Git, tmux                                      | `make done N=42`   |
+
+Only `make verify` exists so far. The other loop targets arrive with issue 2;
+until then, run the commands [makefile.md](makefile.md) gives for them.
 
 ## The tools and their jobs
 

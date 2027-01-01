@@ -1,0 +1,12 @@
+# Cargo
+/target/
+
+# Trunk (web build output)
+/dist/
+
+# Nix
+/result
+/result-*
+
+# direnv
+.direnv/

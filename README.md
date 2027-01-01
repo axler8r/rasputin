@@ -14,25 +14,35 @@ core and several frontends:
 Rasputin is also a learning project. It is built on an agentic "factory
 floor", where a GitHub issue becomes a pull request. People ("bods") and AI
 agents ("bots") share one loop and one set of `make` targets. The lights start
-fully on and are dimmed as the factory earns trust.
+fully on and are dimmed as the factory earns trust. Rasputin is the lab for a
+future `factory-template`: lessons collect on the
+[wiki](https://github.com/axler8r/rasputin/wiki/Lessons) and move to the
+template once they have proved themselves.
 
 ## Status
 
-Bootstrap. There is no code, flake or Makefile yet: those are the first
-issues. See [docs/roadmap.md](docs/roadmap.md).
+The skeleton is in place: the flake, a Cargo workspace with an empty
+`rpn_stack` crate, a `Makefile` with the first targets, and CI that runs
+`make verify` on every pull request. There is no calculator code yet; the
+floor targets come next. See [docs/roadmap.md](docs/roadmap.md).
 
 ## Getting started
 
-You need Nix with flakes and direnv. NixOS is the reference platform.
-Everything the repository needs comes from `flake.nix`.
+You need Nix with flakes, direnv and [Entire](docs/entire.md) on the host.
+NixOS is the reference platform. Everything else comes from `flake.nix`.
 
 ```zsh
 git clone https://github.com/axler8r/rasputin.git
 cd rasputin
-direnv allow     # once flake.nix and .envrc exist
-make setup       # once the Makefile exists: hooks for Entire, first checks
-make help        # lists every target and who may run it
+direnv allow                    # loads the dev shell; the first time takes a while
+entire enable --agent opencode  # installs Entire's Git hooks, once per clone
+make doctor                     # checks tools, gh and Entire
+make verify                     # lint, test and build, as CI does
+make help                       # lists every target and who may run it
 ```
+
+`make doctor` also needs `gh` logged in to GitHub (`gh auth login`). In
+issue 3, `make setup` replaces `direnv allow` and `entire enable`.
 
 ## Documentation
 
@@ -54,4 +64,4 @@ public; session transcripts go to a separate private repository. See
 
 ## Licence
 
-Not chosen yet. It is decided in the first issue.
+MIT. See [LICENSE](LICENSE).

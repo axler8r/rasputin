@@ -3,8 +3,11 @@
 The `Makefile` is how people and agents drive the factory. Both use the same
 targets; OpenCode permissions decide which targets agents may call.
 
-All targets below are **planned**. They are built in issues 1 to 3 (see
-[roadmap.md](roadmap.md)). Until then, run the underlying commands by hand.
+Six targets exist so far: `help`, `doctor`, `fmt`, `lint`, `test` and
+`verify`. The others are planned: the floor targets in issue 2, the Entire
+targets and `setup` in issue 3, `acceptance` in issue 4 and the `run-*`
+targets with the frontends (see [roadmap.md](roadmap.md)). Until a target
+exists, run the command it describes by hand.
 
 ## Rules
 
@@ -45,11 +48,11 @@ All targets below are **planned**. They are built in issues 1 to 3 (see
 |        | `agent N=`                                  | Starts OpenCode interactively in issue N's worktree                                                      | bods         |
 |        | `bot N=`                                    | Runs OpenCode headless on issue N (lights level 2 and up)                                                | bods → bots  |
 |        | `status`                                    | Worktrees, open PRs with their checks, and `entire status`                                               | both         |
-| Build  | `fmt`                                       | `cargo fmt`                                                                                              | both         |
-|        | `lint`                                      | `cargo fmt --check`, then `cargo clippy` with warnings treated as errors                                 | both         |
+| Build  | `fmt`                                       | `cargo fmt --all`                                                                                        | both         |
+|        | `lint`                                      | `cargo fmt --all --check`, then `cargo clippy` with warnings treated as errors                           | both         |
 |        | `test`                                      | `cargo test --workspace`                                                                                 | both         |
 |        | `acceptance`                                | The outside-in acceptance tests in `tests/acceptance/`                                                   | both         |
-|        | `verify`                                    | `lint`, `test` and `acceptance`, then builds every crate and the web app                                 | both         |
+|        | `verify`                                    | `lint` and `test`, then builds the workspace; `acceptance` and the web app join later                    | both         |
 |        | `run-cli`, `run-tui`, `run-gtk`, `run-web`  | Runs one frontend (`run-web` uses `trunk serve`)                                                         | both         |
 | Ship   | `commit`                                    | `make verify`, then `git commit`                                                                         | bods → bots  |
 |        | `pr`                                        | `git push -u origin HEAD`, then `gh pr create --fill` with `Closes #N`                                   | bods → bots  |
@@ -65,10 +68,51 @@ All targets below are **planned**. They are built in issues 1 to 3 (see
 |        | `entire-doctor`                             | `entire doctor`                                                                                          | bods         |
 | Tidy   | `prune`                                     | `git worktree prune`, `git fetch --prune`, then deletes merged local branches                            | bods         |
 
+## Running make
+
+Run `make` inside the dev shell. The Makefile never enters it by itself:
+
+- **People:** direnv loads the dev shell when you enter the worktree, so
+  `make <target>` just works.
+- **Agents:** `direnv exec . make <target>`. An agent's commands may run in a
+  background service that doesn't share your shell's environment.
+- **CI:** `nix develop --command make <target>`.
+
+The Cargo targets first check that the `rustc` on `PATH` is the one
+`rust-toolchain.toml` pins. If it isn't, they stop and print these three ways
+in.
+
+## How the Makefile works
+
+- Recipes run in Zsh with `-f -euo pipefail`: no startup files but
+  `/etc/zshenv`, stop at the first failure, and unset variables and failures
+  inside pipelines are errors. The options apply to `/etc/zshenv` too.
+- `make help` is built from the Makefile's own comments by
+  `scripts/help.awk`.
+- `doctor` runs `scripts/doctor.zsh`, which prints one line per check. It
+  fails outside the dev shell, when a flake tool or Entire is missing, when
+  `gh` isn't logged in, or when Entire isn't enabled, lacks its Git hooks or
+  would sync checkpoints anywhere but `axler8r/rasputin-context`. Missing host
+  tools only warn.
+- Cargo runs with `--locked`, so a stale `Cargo.lock` fails instead of
+  changing.
+- `verify` doesn't run `nix flake check`: entering the dev shell already
+  evaluates and builds the flake.
+
 ## Adding a target
 
 1. Add it to the table above: what it runs and who may run it.
-2. Add it to the `Makefile` with a `## description` comment, so `make help`
-   shows it.
+2. Add it to the `Makefile` under its stage's `##@ Stage` line, with a
+   `## [who] Description` comment on the target's line, so `make help` shows
+   it. `who` is `both`, `bods` or `bods → bots`:
+
+   ```make
+   ##@ Build
+
+   fmt: in-devshell ## [both] Formats the code
+   ```
+
+   List it in `.PHONY` too. Targets that run Cargo depend on `in-devshell`,
+   the toolchain check.
 3. If agents may run it, add it to the agent's allowed commands in
-   `opencode.json`.
+   `opencode.json` (from issue 2).

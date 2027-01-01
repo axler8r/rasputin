@@ -3,7 +3,7 @@
   "strategy_options": {
     "checkpoint_remote": {
       "provider": "github",
-      "repo": "axler8r/rasputin-checkpoints"
+      "repo": "axler8r/rasputin-context"
     }
   },
   "telemetry": false,

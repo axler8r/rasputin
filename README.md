@@ -54,4 +54,4 @@ public; session transcripts go to a separate private repository. See
 
 ## Licence
 
-Not chosen yet. It is decided in the first issue.
+MIT. See [LICENSE](LICENSE).

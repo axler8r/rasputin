@@ -38,12 +38,14 @@ When a commit includes that work, Entire saves a **checkpoint** and adds one
 line to the commit message:
 
 ```text
-Entire-Checkpoint: 0123abcd4567
+Entire-Checkpoint: 01MB8PPG2XJHKHWQCKS7JYCZ95
 ```
 
-That line is only an ID. The checkpoint itself is a Git ref
-(`refs/entire/checkpoints/...`), which `git push` sends to the private
-checkpoint repository. No checkpoint exists until there is a commit.
+That line is only an ID, 26 characters long. The checkpoint itself is a Git
+ref, `refs/entire/checkpoints/<last two characters>/<id>` (here
+`refs/entire/checkpoints/95/01MB8PPG2XJHKHWQCKS7JYCZ95`), which `git push`
+sends to the private checkpoint repository. No checkpoint exists until there
+is a commit.
 
 Entire can't track a session at all until the repository has its first
 commit. Before that, its log shows `failed to get HEAD: reference not found`
@@ -87,10 +89,21 @@ These become `make` targets; see [makefile.md](makefile.md).
 - **Merge commits only.** Squash and rebase merges rewrite commits. A merge
   commit keeps every original commit and its `Entire-Checkpoint` line.
 - **Fresh clones need `entire enable`.** The settings and the OpenCode plugin
-  are tracked in Git, but Git hooks are not cloned. Run `make setup` (or
-  `entire enable --agent opencode`) once per clone.
-- **Commit from a terminal.** The hooks need to find `entire` on `PATH`; GUI
-  Git clients may not.
+  are tracked in Git, but Git hooks are not cloned. Run
+  `entire enable --agent opencode` once per clone (`make setup` from issue 3).
+  Every worktree of the clone shares its hooks. `entire status` says
+  *Enabled* even before the hooks exist, because that setting is tracked;
+  `make doctor` checks the hooks themselves.
+- **Commit from a terminal.** The hooks need to find `entire` on `PATH`.
+  Without it they do nothing, silently: no `Entire-Checkpoint` line, no
+  checkpoint, and `git push` sends no checkpoints. GUI Git clients may not
+  have it on `PATH`.
+- **Start the session, then prompt.** In OpenCode, start a new session
+  (`/new`) on its own, then send its first prompt. A prompt typed after `/new`
+  in the same message can land in the old session.
+- **Stop leftover sessions before pushing.** `entire status` lists the active
+  ones; `entire session stop <id>` ends one. Commit its work first: stopping
+  writes no checkpoint.
 - After agent work, a commit may ask *Link this commit to session context?*
   Answer yes unless the commit has nothing to do with the session.
 

@@ -23,6 +23,13 @@ is part of the factory loop, say in one line what it does. Let the human run
 loop commands (commits, pushes, worktrees, `gh`) unless asked to run them
 yourself.
 
+To hand over a commit, write the whole message to
+`/tmp/opencode/commit-msg-<issue>.txt` and show it word for word, with any
+notes outside it, so nothing is lost in copying. The person commits with
+`git commit -F <file>`. Then compare the file with the commit
+(`git cat-file commit HEAD | sed '1,/^$/d'`, then `diff`): only the
+`Entire-Checkpoint` line and the blank line before it should differ.
+
 ## Environment
 
 - Every tool comes from `flake.nix` through direnv. Don't install tools any
@@ -45,7 +52,8 @@ yourself.
 - Never merge, push to `stable`, force-push, delete remote branches, change
   repository settings or push Entire checkpoints.
 - Commit or open a pull request only when asked, through `make commit` and
-  `make pr`.
+  `make pr` once they exist (issue 2). Until then, the person commits, pushes
+  and opens the pull request.
 - Never print, paste or echo secrets, tokens, private endpoints or personal
   data. Sessions are recorded; see [docs/entire.md](docs/entire.md).
 - Don't add dependencies (crates, flake inputs, tools) without explaining why

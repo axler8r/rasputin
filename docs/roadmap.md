@@ -89,12 +89,32 @@ More calculator (stack operations, undo, history, number formatting), and
 dimming the lights one level at a time; see
 [factory.md](factory.md#turning-the-lights-off).
 
+## The template's lab
+
+Rasputin is also the lab for a future pair of repositories,
+`factory-template` and `factory-template-context`, from which new projects
+will get the factory floor. Lessons go to the
+[Lessons](https://github.com/axler8r/rasputin/wiki/Lessons) page of this
+repository's wiki first, and move to the template once they have proved
+themselves.
+
+Private repositories are named `<project>-context`, for the context they hold
+for bots. Rasputin's Entire checkpoints go to `axler8r/rasputin-context`.
+
 ## Open decisions
 
 | Decision                                                   | Decided in            |
 | ---------------------------------------------------------- | --------------------- |
-| Licence (the repository is public and has none yet)        | Issue 1               |
-| Whether the flake provides OpenCode and Entire             | Issue 1               |
 | Number representation                                      | Issue 4               |
 | Acceptance test language (Rust driving the binary, or Zsh) | Issue 4               |
 | Whether bots may push Entire checkpoints (`make pr` does)  | Before lights level 3 |
+
+## Settled decisions
+
+| Decision                                       | Outcome                                                          | Settled in |
+| ---------------------------------------------- | ---------------------------------------------------------------- | ---------- |
+| Licence                                        | MIT ([LICENSE](../LICENSE)); private `rasputin-context` has none | Issue 1    |
+| Whether the flake provides OpenCode and Entire | No, they stay host tools; revisit at lights level 4              | Issue 1    |
+
+Issue 1's other decisions, about the flake and the Cargo workspace, are in
+[architecture.md](architecture.md#environment-everything-in-flakenix).
